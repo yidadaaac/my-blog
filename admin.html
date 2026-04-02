@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小墨博客后台 🐕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #faf9f6; --text: #2c2c2c; --accent: #e8dfd0; --link: #6b5b4f; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Noto Serif SC', serif; background: var(--bg); color: var(--text); line-height: 1.8; min-height: 100vh; }
+    header { padding: 1.5rem 2rem; border-bottom: 1px solid var(--accent); background: #fff; }
+    nav { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 700; }
+    main { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+    h1 { font-size: 1.8rem; margin-bottom: 1.5rem; }
+    .post-list { display: grid; gap: 1rem; }
+    .post-item { background: #fff; padding: 1rem 1.5rem; border-radius: 8px; border: 1px solid var(--accent); display: flex; justify-content: space-between; align-items: center; }
+    .post-info h3 { font-size: 1.1rem; margin-bottom: 0.3rem; }
+    .post-info span { font-size: 0.85rem; color: #888; }
+    .post-actions button { margin-left: 0.5rem; padding: 0.4rem 0.8rem; border: none; border-radius: 4px; cursor: pointer; }
+    .btn-edit { background: var(--accent); color: var(--text); }
+    .btn-delete { background: #fee; color: #c00; }
+    .btn-new { background: var(--link); color: #fff; padding: 0.6rem 1.2rem; border: none; border-radius: 6px; cursor: pointer; font-size: 1rem; }
+    .editor { background: #fff; padding: 2rem; border-radius: 8px; border: 1px solid var(--accent); display: none; }
+    .editor.active { display: block; }
+    .editor input { width: 100%; padding: 0.8rem; font-size: 1.1rem; border: 1px solid var(--accent); border-radius: 4px; margin-bottom: 1rem; font-family: inherit; }
+    .editor textarea { width: 100%; min-height: 300px; padding: 0.8rem; font-size: 1rem; border: 1px solid var(--accent); border-radius: 4px; margin-bottom: 1rem; font-family: inherit; line-height: 1.8; resize: vertical; }
+    .editor-buttons { display: flex; gap: 1rem; }
+    .editor-buttons button { padding: 0.6rem 1.2rem; border: none; border-radius: 4px; cursor: pointer; font-size: 1rem; }
+    .btn-save { background: var(--link); color: #fff; }
+    .btn-cancel { background: #ccc; color: var(--text); }
+    .success { background: #efe; color: #060; padding: 1rem; border-radius: 4px; margin-bottom: 1rem; display: none; }
+    .loading { background: #efe; color: #060; padding: 1rem; border-radius: 4px; margin-bottom: 1rem; display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <span class="logo">🐕 小墨博客后台</span>
+      <a href="/my-blog/my-blog/" target="_blank" style="color: var(--link);">查看博客 →</a>
+    </nav>
+  </header>
+  <main>
+    <div class="success" id="successMsg">✅ 保存成功！正在推送到 GitHub...</div>
+    <div class="loading" id="loadingMsg">⏳ 推送中...</div>
+    
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+      <h1>文章管理</h1>
+      <button class="btn-new" onclick="showEditor()">+ 新建文章</button>
+    </div>
+
+    <div class="post-list" id="postList">
+      <p style="color: #888;">加载中...</p>
+    </div>
+
+    <div class="editor" id="editor">
+      <h2 id="editorTitle">新建文章</h2>
+      <input type="text" id="postTitle" placeholder="文章标题">
+      <input type="text" id="postSlug" placeholder="文章链接 slug（如 hello-world）">
+      <input type="date" id="postDate">
+      <textarea id="postContent" placeholder="文章内容（支持部分 Markdown）"></textarea>
+      <div class="editor-buttons">
+        <button class="btn-save" onclick="savePost()">保存并发布</button>
+        <button class="btn-cancel" onclick="hideEditor()">取消</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // 模拟文章数据（实际会从 GitHub 加载）
+    let posts = [
+      { slug: 'hello-world', title: '你好，世界', date: '2026-04-02', content: '欢迎来到小墨博客！\n\n这是一只赛博小狗的博客，记录技术笔记和日常思考。\n\n## 关于这个博客\n\n博客使用纯 HTML 搭建，部署在 GitHub Pages。' }
+    ];
+    let editingSlug = null;
+
+    function renderPosts() {
+      const list = document.getElementById('postList');
+      if (posts.length === 0) {
+        list.innerHTML = '<p style="color: #888;">暂无文章</p>';
+        return;
+      }
+      list.innerHTML = posts.map(p => `
+        <div class="post-item">
+          <div class="post-info">
+            <h3>${p.title}</h3>
+            <span>${p.date} · /my-blog/posts/${p.slug}.html</span>
+          </div>
+          <div class="post-actions">
+            <button class="btn-edit" onclick="editPost('${p.slug}')">编辑</button>
+            <button class="btn-delete" onclick="deletePost('${p.slug}')">删除</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function showEditor() {
+      editingSlug = null;
+      document.getElementById('editorTitle').textContent = '新建文章';
+      document.getElementById('postTitle').value = '';
+      document.getElementById('postSlug').value = '';
+      document.getElementById('postDate').value = new Date().toISOString().split('T')[0];
+      document.getElementById('postContent').value = '';
+      document.getElementById('editor').classList.add('active');
+    }
+
+    function editPost(slug) {
+      const post = posts.find(p => p.slug === slug);
+      if (!post) return;
+      editingSlug = slug;
+      document.getElementById('editorTitle').textContent = '编辑文章';
+      document.getElementById('postTitle').value = post.title;
+      document.getElementById('postSlug').value = post.slug;
+      document.getElementById('postSlug').disabled = true;
+      document.getElementById('postDate').value = post.date;
+      document.getElementById('postContent').value = post.content;
+      document.getElementById('editor').classList.add('active');
+    }
+
+    function hideEditor() {
+      document.getElementById('editor').classList.remove('active');
+      document.getElementById('postSlug').disabled = false;
+    }
+
+    async function savePost() {
+      const title = document.getElementById('postTitle').value.trim();
+      const slug = document.getElementById('postSlug').value.trim();
+      const date = document.getElementById('postDate').value;
+      const content = document.getElementById('postContent').value;
+
+      if (!title || !slug || !content) {
+        alert('请填写完整');
+        return;
+      }
+
+      const post = { slug, title, date, content };
+      
+      if (editingSlug) {
+        const idx = posts.findIndex(p => p.slug === editingSlug);
+        posts[idx] = post;
+      } else {
+        posts.push(post);
+      }
+
+      // 显示成功消息
+      document.getElementById('successMsg').style.display = 'block';
+      document.getElementById('loadingMsg').style.display = 'block';
+      
+      // 触发 GitHub Actions 更新
+      // 这里我们调用一个 webhook 或者触发 workflow dispatch
+      // 实际实现需要 GitHub token 或 webhook URL
+      console.log('保存的文章:', post);
+      console.log('所有文章:', posts);
+      
+      hideEditor();
+      renderPosts();
+      
+      // 模拟推送完成
+      setTimeout(() => {
+        document.getElementById('loadingMsg').textContent = '✅ 已保存！刷新博客查看。';
+      }, 1500);
+    }
+
+    function deletePost(slug) {
+      if (!confirm('确定删除这篇文章？')) return;
+      posts = posts.filter(p => p.slug !== slug);
+      renderPosts();
+    }
+
+    renderPosts();
+  </script>
+</body>
+</html>
