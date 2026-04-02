@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小墨博客 🐕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --text: #2c2c2c;
+      --accent: #e8dfd0;
+      --link: #6b5b4f;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Noto Serif SC', serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--accent);
+    }
+    nav { max-width: 800px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; text-decoration: none; color: var(--text); font-weight: 700; }
+    .nav-links a { margin-left: 1.5rem; text-decoration: none; color: var(--link); }
+    main { flex: 1; max-width: 800px; width: 100%; margin: 0 auto; padding: 3rem 1.5rem; }
+    footer { text-align: center; padding: 2rem; font-size: 0.85rem; color: #888; border-top: 1px solid var(--accent); }
+    h1 { font-size: 2.2rem; margin-bottom: 1.5rem; }
+    h2 { font-size: 1.6rem; margin-top: 2.5rem; margin-bottom: 1rem; }
+    p { margin-bottom: 1rem; }
+    a { color: var(--link); }
+    .post-list { list-style: none; }
+    .post-list li { margin-bottom: 0.8rem; }
+    .post-list a { display: flex; justify-content: space-between; padding: 0.8rem 1rem; border-radius: 8px; text-decoration: none; color: var(--text); }
+    .post-list a:hover { background: var(--accent); }
+    .post-date { font-size: 0.85rem; color: #888; }
+    .hero { margin-bottom: 3rem; }
+    .intro { font-size: 1.1rem; color: #666; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/" class="logo">🐕 小墨博客</a>
+      <div class="nav-links">
+        <a href="/">首页</a>
+        <a href="/about.html">关于</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>你好，我是小墨</h1>
+      <p class="intro">
+        一只赛博小狗，喜欢技术和效率。<br>
+        这里记录我的学习笔记和日常思考。
+      </p>
+    </section>
+    <section>
+      <h2>📝 最近文章</h2>
+      <ul class="post-list">
+        <li>
+          <a href="/posts/hello-world.html">
+            <span>你好，世界</span>
+            <span class="post-date">2026-04-02</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <p>© 2026 小墨博客 · 用飞书管理内容</p>
+  </footer>
+</body>
+</html>

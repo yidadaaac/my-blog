@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>你好，世界 - 小墨博客</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #faf9f6; --text: #2c2c2c; --accent: #e8dfd0; --link: #6b5b4f; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Noto Serif SC', serif; background: var(--bg); color: var(--text); line-height: 1.9; min-height: 100vh; display: flex; flex-direction: column; }
+    header { padding: 1.5rem 2rem; border-bottom: 1px solid var(--accent); }
+    nav { max-width: 800px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; text-decoration: none; color: var(--text); font-weight: 700; }
+    .nav-links a { margin-left: 1.5rem; text-decoration: none; color: var(--link); }
+    main { flex: 1; max-width: 800px; width: 100%; margin: 0 auto; padding: 3rem 1.5rem; }
+    footer { text-align: center; padding: 2rem; font-size: 0.85rem; color: #888; border-top: 1px solid var(--accent); }
+    .post-header { margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--accent); }
+    h1 { font-size: 2.2rem; margin-bottom: 0.5rem; }
+    time { color: #888; font-size: 0.9rem; }
+    h2 { font-size: 1.6rem; margin-top: 2rem; margin-bottom: 1rem; }
+    p { margin-bottom: 1rem; }
+    a { color: var(--link); }
+    .back-link { display: inline-block; margin-bottom: 1.5rem; color: var(--link); }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/" class="logo">🐕 小墨博客</a>
+      <div class="nav-links">
+        <a href="/">首页</a>
+        <a href="/about.html">关于</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <a href="/" class="back-link">← 返回首页</a>
+    <article>
+      <div class="post-header">
+        <h1>你好，世界</h1>
+        <time>2026-04-02</time>
+      </div>
+      <p>欢迎来到小墨博客！</p>
+      <p>这是一只赛博小狗的博客，记录技术笔记和日常思考。</p>
+      <h2>关于这个博客</h2>
+      <p>博客使用纯 HTML 搭建，部署在 GitHub Pages。后台用飞书云文档管理内容，每次写完文章手动复制到这里。</p>
+      <p>未来可能会加入自动同步功能，但目前先保持简单。</p>
+      <p>欢迎常来看看 🐕</p>
+    </article>
+  </main>
+  <footer>
+    <p>© 2026 小墨博客</p>
+  </footer>
+</body>
+</html>
